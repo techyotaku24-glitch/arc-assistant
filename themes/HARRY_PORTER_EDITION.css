@@ -1,0 +1,1306 @@
+/*
+================================================================================
+  SANCTUM OF ELDRITCH LORE - ENCHANTED ACADEMY LAUNCHER THEME
+  Transformative Magical Boarding-School Aesthetic CSS (Adjusted Typography)
+  Design System & Master Styling Engine
+================================================================================
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IM+Fell+English:ital@0;1&display=swap');
+
+/* -----------------------------------------------------------------------------
+   0. ROOT DESIGN VARIABLES
+   ----------------------------------------------------------------------------- */
+:root {
+  /* Color Palette Requirements */
+  --bg-deep: #09060d;
+  --gold-primary: #d6b15d;
+  --gold-bright: #f4d992;
+  --burgundy-deep: #5a1631;
+  --green-dark: #1d3a2b;
+  --stone-dark: #15131b;
+  --text-parchment: #f6f1e7;
+
+  /* Auxiliary Tonal Gradients */
+  --gold-shadow: rgba(214, 177, 93, 0.25);
+  --gold-glow: rgba(244, 217, 146, 0.45);
+  --line-gold: rgba(214, 177, 93, 0.35);
+  --subtext-magic: #d2c4a9;
+  --parchment-bg: #1c1815;
+  --parchment-light: #28221d;
+  --panel-overlay: rgba(9, 6, 13, 0.88);
+
+  /* Typography Stacks */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-archival: 'IM Fell English', serif;
+
+  /* Custom Physics Timings */
+  --ease-magic: cubic-bezier(0.25, 1, 0.33, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* -----------------------------------------------------------------------------
+   1. KEYFRAME ANIMATIONS
+   ----------------------------------------------------------------------------- */
+@keyframes moonPulse {
+  0%, 100% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, 0) scale(1.08); }
+}
+
+@keyframes fogShift {
+  0% { background-position: 0% 0%, 0% 0%; }
+  50% { background-position: 100% 50%, -50% 100%; }
+  100% { background-position: 0% 0%, 0% 0%; }
+}
+
+@keyframes rayRotate {
+  0% { transform: translateX(-50%) rotate(0deg); opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { transform: translateX(-50%) rotate(360deg); opacity: 0.3; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.9); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes sparkleFloat {
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.2; }
+  50% { transform: translateY(-8px) rotate(180deg) scale(1.2); opacity: 0.9; filter: drop-shadow(0 0 6px var(--gold-bright)); }
+  100% { transform: translateY(0) rotate(360deg) scale(0.8); opacity: 0.2; }
+}
+
+@keyframes candleFlicker {
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 8px rgba(244, 217, 146, 0.6)); }
+  25% { opacity: 0.6; filter: drop-shadow(0 0 4px rgba(244, 217, 146, 0.3)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(244, 217, 146, 0.9)); }
+  75% { opacity: 0.75; filter: drop-shadow(0 0 6px rgba(244, 217, 146, 0.5)); }
+}
+
+@keyframes runeGlow {
+  0%, 100% { opacity: 0.3; text-shadow: 0 0 2px var(--gold-primary); }
+  50% { opacity: 0.9; text-shadow: 0 0 12px var(--gold-bright), 0 0 20px var(--gold-primary); }
+}
+
+@keyframes pageTurn {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-12deg) scale(1.02); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes rippleMagic {
+  0% { box-shadow: 0 0 0 0 rgba(244, 217, 146, 0.6); }
+  100% { box-shadow: 0 0 0 18px rgba(244, 217, 146, 0); }
+}
+
+/* -----------------------------------------------------------------------------
+   2. GLOBAL SETUP & RESET
+   ----------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  font-family: var(--font-body);
+  color: var(--text-parchment);
+  user-select: none;
+  position: relative;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -----------------------------------------------------------------------------
+   3. LAYERED ATMOSPHERIC BACKGROUND (NO IMAGES)
+   ----------------------------------------------------------------------------- */
+body {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(90, 22, 49, 0.35) 0%, transparent 70%),
+    radial-gradient(circle 600px at 50% -10%, rgba(244, 217, 146, 0.18) 0%, rgba(29, 58, 43, 0.25) 45%, transparent 80%),
+    radial-gradient(circle at 50% 50%, var(--stone-dark) 0%, var(--bg-deep) 85%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(244, 217, 146, 0.8) 1px, transparent 1px),
+    radial-gradient(rgba(214, 177, 93, 0.5) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(246, 241, 231, 0.4) 1px, transparent 1px);
+  background-size: 120px 120px, 200px 200px, 350px 350px;
+  background-position: 0 0, 40px 60px, 130px 20px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  animation: starTwinkle 8s infinite ease-in-out;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: 50%;
+  width: 200vw;
+  height: 200vh;
+  transform: translateX(-50%);
+  background:
+    conic-gradient(
+      from 180deg at 50% 25%,
+      transparent 0deg,
+      rgba(244, 217, 146, 0.05) 15deg,
+      transparent 30deg,
+      rgba(214, 177, 93, 0.03) 60deg,
+      transparent 90deg,
+      rgba(244, 217, 146, 0.06) 105deg,
+      transparent 120deg
+    ),
+    radial-gradient(ellipse 80% 30% at 30% 80%, rgba(29, 58, 43, 0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 40% at 70% 85%, rgba(90, 22, 49, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: rayRotate 120s linear infinite, fogShift 25s ease-in-out infinite alternate;
+  mask: radial-gradient(ellipse 80% 80% at 50% 30%, #000 30%, transparent 90%);
+}
+
+/* -----------------------------------------------------------------------------
+   4. FRAME & GOTHIC ORNAMENTS
+   ----------------------------------------------------------------------------- */
+.frame {
+  position: fixed;
+  inset: 12px;
+  border: 1px solid var(--line-gold);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow:
+    inset 0 0 30px rgba(9, 6, 13, 0.8),
+    0 0 15px rgba(214, 177, 93, 0.15);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(214, 177, 93, 0.2);
+  border-radius: 4px;
+}
+
+.corner-orn {
+  position: fixed;
+  width: 52px;
+  height: 52px;
+  color: var(--gold-primary);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 0 6px var(--gold-shadow));
+  transition: transform 0.3s var(--ease-magic);
+}
+
+.corner-orn.tl { top: 6px; left: 6px; }
+.corner-orn.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.corner-orn.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.corner-orn.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+/* -----------------------------------------------------------------------------
+   5. MAIN APP LAYOUT
+   ----------------------------------------------------------------------------- */
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 42px;
+  background: radial-gradient(circle at 50% 30%, transparent 60%, rgba(9, 6, 13, 0.4) 100%);
+}
+
+/* -----------------------------------------------------------------------------
+   6. TOP BAR (ENCHANTED BRASS & POCKET WATCH)
+   ----------------------------------------------------------------------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: linear-gradient(180deg, rgba(21, 19, 27, 0.85) 0%, rgba(15, 12, 20, 0.6) 100%);
+  border: 1px solid var(--line-gold);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(244, 217, 146, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--gold-bright);
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 10px var(--gold-shadow);
+  text-transform: uppercase;
+}
+
+.brand i {
+  color: var(--gold-bright);
+  font-size: 19px;
+  animation: candleFlicker 4s infinite ease-in-out;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.clock-box {
+  text-align: center;
+  padding: 8px 28px;
+  min-width: 170px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(244, 217, 146, 0.08) 0%, transparent 80%),
+    linear-gradient(135deg, #1c1824 0%, #0c0a12 100%);
+  border: 2px solid var(--gold-primary);
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 3px rgba(9, 6, 13, 0.9),
+    0 0 15px rgba(214, 177, 93, 0.3),
+    inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.clock-box::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--gold-bright);
+  border-radius: 34px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.clock-box .time {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 2px;
+  line-height: 1;
+  text-shadow: 0 0 12px var(--gold-glow);
+}
+
+.clock-box .loc {
+  font-family: var(--font-archival);
+  font-size: 13px;
+  color: var(--subtext-magic);
+  margin-top: 3px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-primary);
+  background: radial-gradient(circle at 30% 30%, #251f30 0%, #0f0c17 100%);
+  color: var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-magic);
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-bright);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: scale(0.8);
+}
+
+.icon-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 20px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.icon-btn:hover::after {
+  opacity: 0.6;
+  transform: scale(1.1) rotate(45deg);
+}
+
+.icon-btn.settings-btn:hover {
+  transform: rotate(90deg) scale(1.05);
+}
+
+.icon-btn.close-btn:hover {
+  color: #ff9e9e;
+  border-color: #8a2b3b;
+  box-shadow: 0 0 20px rgba(138, 43, 59, 0.6);
+}
+
+/* -----------------------------------------------------------------------------
+   7. HERO SECTION & MAGICAL TITLE
+   ----------------------------------------------------------------------------- */
+.hero {
+  text-align: center;
+  margin-top: 14px;
+  position: relative;
+}
+
+.crown {
+  color: var(--gold-bright);
+  font-size: 26px;
+  text-shadow: 0 0 20px var(--gold-glow);
+  margin-bottom: 4px;
+  animation: candleFlicker 3s infinite ease-in-out;
+  display: inline-block;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  letter-spacing: 2px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .w {
+  color: var(--text-parchment);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero h1 .g {
+  background: linear-gradient(180deg, #ffffff 0%, var(--gold-bright) 40%, var(--gold-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(244, 217, 146, 0.4));
+}
+
+.hero h1::before, .hero h1::after {
+  content: "✦";
+  position: absolute;
+  top: 15%;
+  font-size: 22px;
+  color: var(--gold-bright);
+  animation: sparkleFloat 4s infinite ease-in-out;
+}
+.hero h1::before { left: -35px; animation-delay: 0s; }
+.hero h1::after { right: -35px; animation-delay: 2s; }
+
+.hero .sub {
+  margin-top: 8px;
+  color: var(--subtext-magic);
+  font-family: var(--font-archival);
+  font-size: 16px;
+  letter-spacing: 5px;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.hero .divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px auto 0;
+  width: 320px;
+}
+
+.hero .divider .ln {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary));
+}
+
+.hero .divider .ln.r {
+  background: linear-gradient(90deg, var(--gold-primary), transparent);
+}
+
+.hero .divider i {
+  color: var(--gold-primary);
+  font-size: 12px;
+  animation: runeGlow 3s infinite ease-in-out;
+}
+
+/* -----------------------------------------------------------------------------
+   8. ENCHANTED CARDS (SPELL BOOKS)
+   ----------------------------------------------------------------------------- */
+.cards {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 18px;
+  padding: 0 4px;
+  perspective: 1000px;
+}
+
+.card {
+  --c1: #231929;
+  --c2: #0f0a14;
+  position: relative;
+  width: 232px;
+  min-height: 380px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(244, 217, 146, 0.08) 0%, transparent 70%),
+    linear-gradient(165deg, var(--c1), var(--c2));
+  border: 2px solid var(--gold-primary);
+  border-radius: 12px;
+  padding: 30px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.8),
+    inset 0 0 15px rgba(0, 0, 0, 0.7);
+  transition: transform 0.4s var(--ease-bounce), box-shadow 0.4s var(--ease-magic), border-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--line-gold);
+  border-radius: 8px;
+  pointer-events: none;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.card::after {
+  content: "✧";
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-size: 11px;
+  color: var(--gold-primary);
+  opacity: 0.5;
+}
+
+.card .crest {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold-bright);
+  font-size: 16px;
+  text-shadow: 0 0 10px var(--gold-glow);
+  background: var(--bg-deep);
+  padding: 2px 10px;
+  border: 1px solid var(--gold-primary);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.card:hover {
+  transform: translateY(-16px) rotateX(4deg) scale(1.02);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.9),
+    0 0 30px var(--gold-glow),
+    inset 0 0 20px rgba(244, 217, 146, 0.15);
+  z-index: 10;
+  animation: pageTurn 0.6s ease-in-out;
+}
+
+.icon-box {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.icon-box svg.doily {
+  position: absolute;
+  inset: -6px;
+  color: var(--gold-primary);
+  opacity: 0.45;
+  transition: transform 0.6s var(--ease-magic), opacity 0.3s ease;
+}
+
+.card:hover .icon-box svg.doily {
+  transform: rotate(90deg) scale(1.1);
+  opacity: 0.85;
+  color: var(--gold-bright);
+}
+
+.icon-box i {
+  position: relative;
+  font-size: 34px;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+  transition: transform 0.3s var(--ease-magic), filter 0.3s ease;
+}
+
+.card:hover .icon-box i {
+  color: #ffffff;
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 12px var(--gold-bright));
+}
+
+.card h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.5px;
+  color: var(--text-parchment);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.card.gold-title h2 {
+  color: var(--gold-bright);
+}
+
+.desc {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #e4d7be;
+  line-height: 1.35;
+  min-height: 40px;
+  padding: 0 2px;
+}
+
+.divider2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 80%;
+  margin: 10px 0 14px;
+}
+
+.divider2 .ln {
+  flex: 1;
+  height: 1px;
+  background: var(--line-gold);
+}
+
+.divider2 i {
+  color: var(--gold-primary);
+  font-size: 9px;
+  animation: runeGlow 2.5s infinite ease-in-out;
+}
+
+.card.work { --c1: #1a273b; --c2: #0a111a; }
+.card.study { --c1: #153326; --c2: #081711; }
+.card.ent { --c1: #3b1835; --c2: #170815; }
+.card.gaming { --c1: #4a1323; --c2: #1f050d; }
+.card.free { --c1: #24222e; --c2: #0d0c12; }
+
+.apps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+}
+
+.apps .app-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 30% 30%, #1c1824 0%, #08060a 100%);
+  border: 1px solid var(--line-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-parchment);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1), 0 4px 8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.apps .app-icon:hover {
+  transform: scale(1.12) translateY(-2px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.apps .no-apps {
+  font-family: var(--font-archival);
+  font-size: 14px;
+  color: rgba(228, 215, 190, 0.65);
+  font-style: italic;
+}
+
+.app-icon.spotify { color: #20e070; }
+.app-icon.discord { color: #9aa8ff; }
+.app-icon.steam { color: #78d1ff; }
+.app-icon.opera { color: #ff6e7b; }
+.app-icon.ps { color: #4dc3ff; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.app-icon.folder { color: var(--gold-bright); }
+
+.launch {
+  margin-top: auto;
+  width: 100%;
+  padding: 11px 0;
+  border-radius: 8px;
+  border: 1px solid var(--gold-primary);
+  background: linear-gradient(180deg, rgba(214, 177, 93, 0.2) 0%, rgba(9, 6, 13, 0.6) 100%);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 14.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s var(--ease-magic);
+  position: relative;
+  overflow: hidden;
+}
+
+.launch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 217, 146, 0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.card:hover .launch {
+  background: linear-gradient(180deg, var(--gold-primary) 0%, #8c6e2d 100%);
+  color: #0d0a05;
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+.card:hover .launch::before {
+  left: 100%;
+}
+
+.launch i {
+  font-size: 13px;
+  transition: transform 0.3s var(--ease-magic);
+}
+
+.card:hover .launch i {
+  transform: translateX(5px) scale(1.2);
+}
+
+/* -----------------------------------------------------------------------------
+   9. BOTTOM BAR (ANCIENT PARCHMENT SCROLL)
+   ----------------------------------------------------------------------------- */
+.bottombar {
+  margin-top: 20px;
+  padding: 14px 28px;
+  border-radius: 40px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--parchment-light) 0%, var(--parchment-bg) 100%);
+  border: 1.5px solid var(--gold-primary);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.7),
+    inset 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+.bottombar::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(214, 177, 93, 0.3);
+  border-radius: 36px;
+  pointer-events: none;
+}
+
+.medallion {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-primary);
+  background: radial-gradient(circle at 30% 30%, #2e261a 0%, #0f0c08 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  font-size: 18px;
+  box-shadow: 0 0 15px var(--gold-shadow), inset 0 0 8px rgba(244, 217, 146, 0.3);
+  flex-shrink: 0;
+  animation: candleFlicker 5s infinite ease-in-out;
+}
+
+.bottombar .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-parchment);
+  letter-spacing: 0.5px;
+}
+
+.bottombar .sub {
+  font-family: var(--font-archival);
+  font-size: 15px;
+  color: var(--subtext-magic);
+  margin-top: 2px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.bottombar .fill {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-primary), rgba(214, 177, 93, 0.1) 70%, transparent);
+  position: relative;
+}
+
+.bottombar .fill::after {
+  content: "✦";
+  position: absolute;
+  left: 35%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  color: var(--gold-bright);
+  text-shadow: 0 0 10px var(--gold-bright);
+  animation: sparkleFloat 3s infinite ease-in-out;
+}
+
+/* -----------------------------------------------------------------------------
+   10. TOAST NOTIFICATIONS (MAGIC SPELL NOTIFICATION)
+   ----------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 6, 13, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-magic);
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.toast-card {
+  background: radial-gradient(circle at 50% 30%, #211a29 0%, #0c0912 100%);
+  border: 2px solid var(--gold-bright);
+  border-radius: 16px;
+  padding: 36px 54px;
+  text-align: center;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 40px var(--gold-glow);
+  transform: scale(0.9);
+  transition: transform 0.3s var(--ease-bounce);
+  position: relative;
+}
+
+.toast.show .toast-card {
+  transform: scale(1);
+}
+
+.toast-card i {
+  font-size: 36px;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 12px var(--gold-bright));
+  animation: candleFlicker 2s infinite ease-in-out;
+}
+
+.toast-card div {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-parchment);
+}
+
+/* -----------------------------------------------------------------------------
+   11. SETTINGS OVERLAY & WIZARD ARCHIVE PANEL
+   ----------------------------------------------------------------------------- */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--panel-overlay);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.settings-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.settings-panel {
+  width: 95vw;
+  height: 95vh;
+  max-width: 1400px;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(90, 22, 49, 0.3) 0%, transparent 70%),
+    linear-gradient(165deg, #17131f 0%, #09070d 100%);
+  border: 2px solid var(--gold-primary);
+  border-radius: 16px;
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.95),
+    0 0 30px rgba(214, 177, 93, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--line-gold);
+  background: linear-gradient(180deg, #211a2d 0%, #120e1a 100%);
+}
+
+.settings-head h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+.settings-head h3 i {
+  color: var(--gold-primary);
+  font-size: 20px;
+}
+
+.settings-tabs {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px 0;
+  background: #0f0c17;
+  border-bottom: 1px solid var(--line-gold);
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+
+.settings-tab {
+  flex: 1;
+  text-align: center;
+  justify-content: center;
+  padding: 11px 8px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-size: 15.5px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--subtext-magic);
+  border: 1px solid transparent;
+  border-bottom: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.settings-tab:hover {
+  color: var(--text-parchment);
+  background: rgba(214, 177, 93, 0.1);
+}
+
+.settings-tab.active {
+  color: var(--gold-bright);
+  background: #17131f;
+  border-color: var(--line-gold);
+  box-shadow: inset 0 2px 0 var(--gold-bright);
+}
+
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 22px 26px;
+}
+
+.row-labels {
+  display: grid;
+  grid-template-columns: 1.1fr 1.8fr 0.8fr 0.9fr auto;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  padding: 0 12px;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.app-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.8fr 0.8fr 0.9fr auto;
+  gap: 10px;
+  align-items: center;
+  background: rgba(23, 19, 31, 0.6);
+  border: 1px solid rgba(214, 177, 93, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.app-row:hover {
+  border-color: var(--line-gold);
+  background: rgba(23, 19, 31, 0.9);
+}
+
+.app-row input, .app-row select, .clock-setting-row input, .clock-setting-row select {
+  background: #0b0912;
+  border: 1px solid var(--line-gold);
+  border-radius: 6px;
+  color: var(--text-parchment);
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  font-weight: 600;
+  padding: 9px 13px;
+  width: 100%;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.app-row input:focus, .app-row select:focus, .clock-setting-row input:focus, .clock-setting-row select:focus {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-shadow);
+  background: #120e1c;
+}
+
+.app-row input::placeholder, .clock-setting-row input::placeholder {
+  color: rgba(210, 196, 169, 0.5);
+  font-style: italic;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.row-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: #14101b;
+  border: 1px solid var(--line-gold);
+  color: var(--subtext-magic);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.row-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-shadow);
+}
+
+.row-btn.remove:hover {
+  color: #ff8080;
+  border-color: #7a3030;
+  box-shadow: 0 0 10px rgba(122, 48, 48, 0.5);
+}
+
+.add-row-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--line-gold);
+  background: transparent;
+  color: var(--subtext-magic);
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.add-row-btn:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  background: rgba(244, 217, 146, 0.05);
+  box-shadow: 0 0 15px var(--gold-shadow);
+}
+
+.hotkey-hint {
+  font-family: var(--font-archival);
+  font-size: 14.5px;
+  color: var(--subtext-magic);
+  margin-top: 12px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Clock & Theme Setting Tab Layout */
+.clock-setting-box {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 540px;
+  margin: 10px 0;
+}
+
+.clock-setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clock-setting-row label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--gold-bright);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.settings-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 26px;
+  border-top: 1px solid var(--line-gold);
+  background: linear-gradient(180deg, #120e1a 0%, #09070d 100%);
+}
+
+.btn {
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--line-gold);
+  background: #17131f;
+  color: var(--subtext-magic);
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  color: var(--text-parchment);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 12px var(--gold-shadow);
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+  border-color: var(--gold-bright);
+  color: #0d0a05;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn.primary:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 20px var(--gold-glow);
+  animation: rippleMagic 0.6s ease-out;
+}
+
+/* -----------------------------------------------------------------------------
+   12. THEME CARDS & CARDS BUTTONS
+   ----------------------------------------------------------------------------- */
+.theme-card {
+  margin-top: 15px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08);
+  transition: .25s var(--ease-magic);
+}
+
+.theme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  border-color: var(--line-gold);
+}
+
+.theme-card button {
+  width: 100%;
+}
+
+.theme-card h3 {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  margin: 0 0 6px;
+}
+
+.theme-card p {
+  font-family: var(--font-body);
+  color: var(--text-parchment);
+  margin: 0;
+  opacity: .8;
+}
+
+.theme-meta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom-badge {
+  background: #ff9d00;
+  color: #111;
+  padding: 4px 10px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.official-badge {
+  background: #2ecc71;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* -----------------------------------------------------------------------------
+   13. THEME NOTICE
+   ----------------------------------------------------------------------------- */
+.theme-notice {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--gold-primary);
+  background: rgba(214, 177, 93, .12);
+  color: var(--text-parchment);
+  animation: fadeTheme .35s ease;
+}
+
+.theme-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.theme-text {
+  font-size: 12px;
+  opacity: .85;
+  line-height: 1.5;
+}
+
+.theme-name {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+@keyframes fadeTheme {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   14. CUSTOM MAGICAL SCROLLBAR
+   ----------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09060d;
+  border-left: 1px solid rgba(214, 177, 93, 0.15);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-primary) 0%, #5a1631 100%);
+  border-radius: 4px;
+  border: 1px solid var(--gold-bright);
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-glow);
+}

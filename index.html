@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arc Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link id="themeStylesheet" rel="stylesheet" href="themes/style.css">
+</head>
+<body>
+  <div class="frame"></div>
+  <svg class="corner-orn tl" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 20 L2 2 L20 2 M2 10 Q2 2 10 2"/><circle cx="26" cy="2" r="1.6" fill="currentColor" stroke="none"/><circle cx="2" cy="26" r="1.6" fill="currentColor" stroke="none"/></svg>
+  <svg class="corner-orn tr" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 20 L2 2 L20 2 M2 10 Q2 2 10 2"/><circle cx="26" cy="2" r="1.6" fill="currentColor" stroke="none"/><circle cx="2" cy="26" r="1.6" fill="currentColor" stroke="none"/></svg>
+  <svg class="corner-orn bl" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 20 L2 2 L20 2 M2 10 Q2 2 10 2"/><circle cx="26" cy="2" r="1.6" fill="currentColor" stroke="none"/><circle cx="2" cy="26" r="1.6" fill="currentColor" stroke="none"/></svg>
+  <svg class="corner-orn br" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 20 L2 2 L20 2 M2 10 Q2 2 10 2"/><circle cx="26" cy="2" r="1.6" fill="currentColor" stroke="none"/><circle cx="2" cy="26" r="1.6" fill="currentColor" stroke="none"/></svg>
+
+  <div class="app">
+    <div class="topbar">
+      <div class="brand"><i class="fa-solid fa-feather"></i> Arc Assistant</div>
+      <div class="stats">
+        <div class="clock-box">
+          <div class="time" id="clockTime">--:--</div>
+          <div class="loc" id="clockLoc">Bengaluru, India</div>
+        </div>
+        <div class="actions">
+          <div class="icon-btn settings-btn" onclick="openSettings()" title="Settings"><i class="fa-solid fa-gear"></i></div>
+          <div class="icon-btn close-btn" onclick="closeApp()" title="Close"><i class="fa-solid fa-xmark"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="crown"><i class="fa-solid fa-crown"></i></div>
+      <h1><span class="w">Hello</span> <span class="g">Sir</span></h1>
+      <div class="sub">WHAT DO YOU WANT TO DO TODAY?</div>
+      <div class="divider"><span class="ln"></span><i class="fa-solid fa-gem"></i><span class="ln r"></span></div>
+    </div>
+
+    <div class="cards">
+      <div class="card work" onclick="launch('work','Work')">
+        <div class="crest"><i class="fa-solid fa-crown"></i></div>
+        <div class="icon-box">
+          <svg class="doily" viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/></svg>
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <h2>Work</h2>
+        <div class="desc">Focus and get things done efficiently.</div>
+        <div class="divider2"><span class="ln"></span><i class="fa-solid fa-gem"></i><span class="ln"></span></div>
+        <div class="apps" id="apps-work"></div>
+        <div class="launch">Launch <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="card study gold-title" onclick="launch('study','Study')">
+        <div class="crest"><i class="fa-solid fa-crown"></i></div>
+        <div class="icon-box">
+          <svg class="doily" viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/></svg>
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h2>Study</h2>
+        <div class="desc">Learn, research and stay productive.</div>
+        <div class="divider2"><span class="ln"></span><i class="fa-solid fa-gem"></i><span class="ln"></span></div>
+        <div class="apps" id="apps-study"></div>
+        <div class="launch">Launch <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="card ent gold-title" onclick="launch('entertainment','Entertainment')">
+        <div class="crest"><i class="fa-solid fa-crown"></i></div>
+        <div class="icon-box">
+          <svg class="doily" viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/></svg>
+          <i class="fa-solid fa-clapperboard"></i>
+        </div>
+        <h2>Entertainment</h2>
+        <div class="desc">Relax and enjoy your favorite content.</div>
+        <div class="divider2"><span class="ln"></span><i class="fa-solid fa-gem"></i><span class="ln"></span></div>
+        <div class="apps" id="apps-entertainment"></div>
+        <div class="launch">Launch <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="card gaming gold-title" onclick="launch('gaming','Gaming')">
+        <div class="crest"><i class="fa-solid fa-crown"></i></div>
+        <div class="icon-box">
+          <svg class="doily" viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/></svg>
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <h2>Gaming</h2>
+        <div class="desc">Play, connect and have fun.</div>
+        <div class="divider2"><span class="ln"></span><i class="fa-solid fa-gem"></i><span class="ln"></span></div>
+        <div class="apps" id="apps-gaming"></div>
+        <div class="launch">Launch <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="card free gold-title" onclick="launch('free','Free Mode')">
+        <div class="crest"><i class="fa-solid fa-crown"></i></div>
+        <div class="icon-box">
+          <svg class="doily" viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/></svg>
+          <i class="fa-solid fa-display"></i>
+        </div>
+        <h2>Free Mode</h2>
+        <div class="desc">Use my PC normally without any setup.</div>
+        <div class="divider2"><span class="ln"></span><i class="fa-solid fa-gem"></i><span class="ln"></span></div>
+        <div class="apps" id="apps-free"></div>
+        <div class="launch">Launch <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+
+    <div class="bottombar">
+      <div class="medallion"><i class="fa-solid fa-crown"></i></div>
+      <div>
+        <div class="title">Smart setup. Instant launch. Optimized for you.</div>
+        <div class="sub">All systems ready to go.</div>
+      </div>
+      <div class="fill"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="toast-card">
+      <i class="fa-solid fa-satellite-dish"></i>
+      <div id="toastText">Launching...</div>
+    </div>
+  </div>
+
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-panel">
+      <div class="settings-head">
+        <h3><i class="fa-solid fa-gear"></i> App Settings</h3>
+        <div class="icon-btn" onclick="closeSettings()"><i class="fa-solid fa-xmark"></i></div>
+      </div>
+      <div class="settings-tabs" id="settingsTabs"></div>
+      <div class="settings-body" id="settingsBody"></div>
+      <div class="settings-foot">
+        <div class="btn" onclick="closeSettings()">Cancel</div>
+        <div class="btn primary" onclick="saveSettings()"><i class="fa-solid fa-check"></i> Save</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themeNotice" class="theme-notice" style="display:none;">
+    <div class="theme-title">
+        ⚠ Custom Theme Active
+    </div>
+
+    <div class="theme-text">
+        This launcher is currently using a custom theme.
+        Future updates may not perfectly support it.
+    </div>
+
+    <div class="theme-name" id="activeThemeName">
+        Theme
+    </div>
+</div>
+
+<script>
+  const MODES = [
+    { key:'work', label:'Work', icon:'fa-briefcase' },
+    { key:'study', label:'Study', icon:'fa-book-open' },
+    { key:'entertainment', label:'Entertainment', icon:'fa-clapperboard' },
+    { key:'gaming', label:'Gaming', icon:'fa-gamepad' },
+    { key:'free', label:'Free Mode', icon:'fa-display' },
+    { key:'clock', label:'Clock / Region', icon:'fa-clock' },
+    { key:'theme', label:'UI Theme', icon:'fa-palette' }
+  ];
+
+  const TIMEZONES = [
+    { label: 'Local System Time', value: 'local' },
+    { label: 'India (IST)', value: 'Asia/Kolkata' },
+    { label: 'US Eastern (New York)', value: 'America/New_York' },
+    { label: 'US Pacific (Los Angeles)', value: 'America/Los_Angeles' },
+    { label: 'UK (London)', value: 'Europe/London' },
+    { label: 'Central Europe (Paris/Berlin)', value: 'Europe/Paris' },
+    { label: 'Japan (Tokyo)', value: 'Asia/Tokyo' },
+    { label: 'Dubai (GST)', value: 'Asia/Dubai' },
+    { label: 'Australia (Sydney)', value: 'Australia/Sydney' }
+  ];
+
+  let liveConfig = { 
+    settings: { location: 'Bengaluru, India', timezone: 'Asia/Kolkata', css_file: 'style.css' },
+    work:[], study:[], entertainment:[], gaming:[], free:[] 
+  };
+  let editConfig = null;
+  let activeTab = 'work';
+  let themes = [];
+
+  // ---------------- style theme ----------------
+  function applyCustomCSS() {
+
+    let css = liveConfig.settings.css_file || "style.css";
+
+    if (!css.startsWith("themes/")) {
+        css = "themes/" + css;
+    }
+
+    document.getElementById("themeStylesheet").href =
+        css + "?v=" + Date.now();
+  }
+
+  // ---------------- clock ----------------
+  function updateClock(){
+    const now = new Date();
+    const settings = liveConfig.settings || {};
+    const tz = settings.timezone || 'local';
+    
+    let timeStr = '';
+    try {
+      const options = { hour: 'numeric', minute: '2-digit', hour12: true };
+      if(tz !== 'local'){
+        options.timeZone = tz;
+      }
+      timeStr = new Intl.DateTimeFormat([], options).format(now);
+    } catch(e) {
+      let h = now.getHours(); const m = String(now.getMinutes()).padStart(2,'0');
+      h = h % 12; if(h===0) h=12;
+      timeStr = `${h}:${m}`;
+    }
+
+    document.getElementById('clockTime').textContent = timeStr;
+    document.getElementById('clockLoc').textContent = settings.location || 'Bengaluru, India';
+  }
+  setInterval(updateClock, 1000); updateClock();
+
+  // ---------------- launching ----------------
+  const labels = {
+    work: "Time to chase the bag 🤑",
+    study: "Academic weapon activated 🧠",
+    entertainment: "Brain off, main character vibes 🍿",
+    gaming: "Zero ping, prepare to carry 🎮",
+    free: "Do whatever you want man... 🤷‍♂️"
+  };
+
+  function launch(key, name){
+    const toast = document.getElementById('toast');
+    document.getElementById('toastText').textContent = labels[key] || `Launching ${name}...`;
+    toast.classList.add('show');
+    if(window.pywebview){
+      pywebview.api.launch(key);
+    }
+    setTimeout(()=>{
+      if(window.pywebview){ pywebview.api.close(); }
+    }, 900);
+  }
+
+  function closeApp(){
+    if(window.pywebview){ pywebview.api.close(); }
+  }
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      if(document.getElementById('settingsOverlay').classList.contains('show')){
+        closeSettings();
+      } else {
+        closeApp();
+      }
+    }
+  });
+
+  // ---------------- card app-icon rendering ----------------
+  function iconForEntry(entry){
+    const n = (entry.name || '').toLowerCase();
+    if(n.includes('spotify'))   return {cls:'spotify', html:'<i class="fa-brands fa-spotify"></i>'};
+    if(n.includes('discord'))   return {cls:'discord', html:'<i class="fa-brands fa-discord"></i>'};
+    if(n.includes('steam'))     return {cls:'steam', html:'<i class="fa-brands fa-steam"></i>'};
+    if(n.includes('opera'))     return {cls:'opera', html:'<i class="fa-brands fa-opera"></i>'};
+    if(n.includes('photoshop')) return {cls:'ps', html:'Ps'};
+    if(entry.type === 'folder') return {cls:'folder', html:'<i class="fa-solid fa-folder"></i>'};
+    if(entry.type === 'url')    return {cls:'', html:'<i class="fa-solid fa-link"></i>'};
+    return {cls:'', html:'<i class="fa-solid fa-desktop"></i>'};
+  }
+
+  function renderCards(){
+    MODES.forEach(mode=>{
+      if(mode.key === 'clock' || mode.key === 'theme') return;
+      const container = document.getElementById('apps-' + mode.key);
+      if(!container) return;
+      container.innerHTML = '';
+      const entries = liveConfig[mode.key] || [];
+      if(entries.length === 0){
+        const span = document.createElement('div');
+        span.className = 'no-apps';
+        span.textContent = mode.key === 'free' ? 'No apps forced open' : 'No apps configured';
+        container.appendChild(span);
+        return;
+      }
+      entries.forEach(entry=>{
+        const icon = iconForEntry(entry);
+        const div = document.createElement('div');
+        div.className = 'app-icon ' + icon.cls;
+        div.title = entry.name || '';
+        div.innerHTML = icon.html;
+        container.appendChild(div);
+      });
+    });
+  }
+
+  // ---------------- settings panel ----------------
+  function buildTabs(){
+    const tabsEl = document.getElementById('settingsTabs');
+    tabsEl.innerHTML = '';
+    MODES.forEach(mode=>{
+      const tab = document.createElement('div');
+      tab.className = 'settings-tab' + (mode.key === activeTab ? ' active' : '');
+      tab.innerHTML = `<i class="fa-solid ${mode.icon}"></i> ${mode.label}`;
+      tab.onclick = ()=>{ activeTab = mode.key; buildTabs(); renderSettingsBody(); };
+      tabsEl.appendChild(tab);
+    });
+  }
+
+  function renderSettingsBody(){
+    const bodyEl = document.getElementById('settingsBody');
+    bodyEl.innerHTML = '';
+
+    if(activeTab === 'clock'){
+      renderClockSettings(bodyEl);
+    } else if(activeTab === 'theme'){
+      renderThemeSettings(bodyEl);
+    } else {
+      renderAppRows(bodyEl);
+    }
+  }
+
+  function renderClockSettings(container){
+    if(!editConfig.settings) editConfig.settings = { location: 'Bengaluru, India', timezone: 'Asia/Kolkata', css_file: 'style.css' };
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'clock-setting-box';
+
+    const locRow = document.createElement('div');
+    locRow.className = 'clock-setting-row';
+    const locLabel = document.createElement('label');
+    locLabel.textContent = 'Display Location / Country Name';
+    const locInput = document.createElement('input');
+    locInput.type = 'text';
+    locInput.value = editConfig.settings.location || '';
+    locInput.placeholder = 'e.g. London, UK or Tokyo, Japan';
+    locInput.oninput = ()=>{ editConfig.settings.location = locInput.value; };
+    locRow.appendChild(locLabel);
+    locRow.appendChild(locInput);
+
+    const tzRow = document.createElement('div');
+    tzRow.className = 'clock-setting-row';
+    const tzLabel = document.createElement('label');
+    tzLabel.textContent = 'Clock Timezone';
+    const tzSelect = document.createElement('select');
+    TIMEZONES.forEach(tz=>{
+      const opt = document.createElement('option');
+      opt.value = tz.value;
+      opt.textContent = tz.label;
+      if(tz.value === (editConfig.settings.timezone || 'Asia/Kolkata')) opt.selected = true;
+      tzSelect.appendChild(opt);
+    });
+    tzSelect.onchange = ()=>{ editConfig.settings.timezone = tzSelect.value; };
+    tzRow.appendChild(tzLabel);
+    tzRow.appendChild(tzSelect);
+
+    wrapper.appendChild(locRow);
+    wrapper.appendChild(tzRow);
+    container.appendChild(wrapper);
+  }
+
+  async function renderThemeSettings(container) {
+
+    if (!editConfig.settings)
+        editConfig.settings = { css_file: "style.css" };
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "clock-setting-box";
+
+    const row = document.createElement("div");
+    row.className = "clock-setting-row";
+
+    const labelWrap = document.createElement("div");
+    labelWrap.className = "theme-label";
+
+    const label = document.createElement("label");
+    label.textContent = "Launcher Theme";
+
+    const help = document.createElement("span");
+    help.className = "theme-help";
+    help.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+
+    help.onclick = () => {
+        window.open(
+            "https://github.com/YOUR_USERNAME/Startup-Assistant/blob/main/CUSTOM_THEME_GUIDE.md",
+            "_blank"
+        );
+    };
+
+    const tooltip = document.createElement("div");
+    tooltip.className = "theme-tooltip";
+
+    tooltip.innerHTML = `
+    <b>Theme Help</b><br><br>
+
+    • Install official themes<br>
+    • Import custom themes<br>
+    • Create your own UI<br>
+    • Theme developer guide<br><br>
+
+   Click this icon to open the GitHub guide.
+   `;
+
+    help.appendChild(tooltip);
+
+    labelWrap.appendChild(label);
+    labelWrap.appendChild(help);
+
+    row.appendChild(labelWrap);
+
+    const select = document.createElement("select");
+    select.id = "themeSelect";
+
+    const refreshBtn = document.createElement("button");
+
+    refreshBtn.textContent = "🔄 Refresh Themes";
+
+    refreshBtn.className = "btn";
+
+    refreshBtn.onclick = async () => {
+
+    await pywebview.api.get_themes();
+
+    renderSettingsBody();
+
+};
+
+wrapper.appendChild(refreshBtn);
+
+    // Load themes from Python
+    let themeList = [];
+
+    if (window.pywebview) {
+        try {
+            themeList = await pywebview.api.get_themes();
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    // Fallback if Python isn't available
+    if (themeList.length === 0) {
+        themeList = [
+            {
+                name: "Default",
+                file: "style.css",
+                description: "Original theme",
+                custom: false
+            }
+        ];
+    }
+
+    const current = editConfig.settings.css_file || "style.css";
+
+    themeList.forEach(theme => {
+
+        const option = document.createElement("option");
+
+        option.value = theme.file;
+
+        option.textContent = theme.name;
+
+        if (theme.file === current)
+            option.selected = true;
+
+        select.appendChild(option);
+
+    });
+
+    const info = document.createElement("div");
+    info.id = "themeInfo";
+    info.style.marginTop = "12px";
+    info.style.fontSize = "13px";
+    info.style.opacity = ".85";
+
+    function refreshInfo() {
+
+        const theme = themeList.find(t => t.file === select.value);
+
+        if (!theme) return;
+
+        info.innerHTML = `
+        <div class="theme-card">
+
+        <h3>🎨 ${theme.name}</h3>
+
+        <p>${theme.description || "No description"}</p>
+
+        <div class="theme-meta">
+
+        👤 ${theme.author}
+
+        ${theme.custom
+            ? "<span class='custom-badge'>CUSTOM</span>"
+          : "<span class='official-badge'>OFFICIAL</span>"}
+
+        </div>
+
+        </div>
+        `;
+
+        editConfig.settings.css_file = theme.file;
+
+    }
+
+    select.onchange = refreshInfo;
+
+    refreshInfo();
+
+    row.appendChild(select);
+
+    wrapper.appendChild(row);
+    wrapper.appendChild(info);
+
+    container.appendChild(wrapper);
+
+}
+
+  function renderAppRows(container){
+    const labelsEl = document.createElement('div');
+    labelsEl.className = 'row-labels';
+    labelsEl.innerHTML = '<div>Name</div><div>Path / URL</div><div>Type</div><div>Hotkey (optional)</div><div></div>';
+    container.appendChild(labelsEl);
+
+    const rowsContainer = document.createElement('div');
+    const entries = editConfig[activeTab] || [];
+    entries.forEach((entry, idx)=>{
+      rowsContainer.appendChild(buildRow(entry, idx));
+    });
+    container.appendChild(rowsContainer);
+
+    const addBtn = document.createElement('div');
+    addBtn.className = 'add-row-btn';
+    addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Add App';
+    addBtn.onclick = ()=>{ addRow(); };
+    container.appendChild(addBtn);
+
+    const hint = document.createElement('div');
+    hint.className = 'hotkey-hint';
+    hint.innerHTML = 'Hotkey is only needed for things like switching a browser workspace after launch — e.g. type <b>alt+z</b>. Leave blank for normal apps.';
+    container.appendChild(hint);
+  }
+
+  function buildRow(entry, idx){
+    const row = document.createElement('div');
+    row.className = 'app-row';
+
+    const nameInput = document.createElement('input');
+    nameInput.placeholder = 'e.g. Spotify';
+    nameInput.value = entry.name || '';
+    nameInput.oninput = ()=>{ entry.name = nameInput.value; };
+
+    const pathInput = document.createElement('input');
+    pathInput.placeholder = 'C:\\path\\to\\app.exe or https://...';
+    pathInput.value = entry.path || '';
+    pathInput.oninput = ()=>{ entry.path = pathInput.value; };
+
+    const typeSelect = document.createElement('select');
+    [['exe','App (.exe)'],['folder','Folder'],['url','Website']].forEach(([val,label])=>{
+      const opt = document.createElement('option');
+      opt.value = val; opt.textContent = label;
+      if((entry.type || 'exe') === val) opt.selected = true;
+      typeSelect.appendChild(opt);
+    });
+    typeSelect.onchange = ()=>{ entry.type = typeSelect.value; };
+
+    const hotkeyInput = document.createElement('input');
+    hotkeyInput.placeholder = 'alt+z';
+    hotkeyInput.value = (entry.hotkey || []).join('+');
+    hotkeyInput.oninput = ()=>{
+      const v = hotkeyInput.value.trim();
+      entry.hotkey = v ? v.split('+').map(s=>s.trim().toLowerCase()).filter(Boolean) : undefined;
+      if(!v) delete entry.hotkey;
+    };
+
+    const actions = document.createElement('div');
+    actions.className = 'row-actions';
+
+    const browseBtn = document.createElement('div');
+    browseBtn.className = 'row-btn';
+    browseBtn.title = 'Browse';
+    browseBtn.innerHTML = '<i class="fa-solid fa-folder-open"></i>';
+    browseBtn.onclick = async ()=>{
+      if(!window.pywebview) return;
+      let result = null;
+      if(typeSelect.value === 'folder'){
+        result = await pywebview.api.browse_folder();
+      } else if(typeSelect.value === 'exe'){
+        result = await pywebview.api.browse_file();
+      }
+      if(result){
+        entry.path = result;
+        pathInput.value = result;
+      }
+    };
+
+    const removeBtn = document.createElement('div');
+    removeBtn.className = 'row-btn remove';
+    removeBtn.title = 'Remove';
+    removeBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+    removeBtn.onclick = ()=>{
+      const entries = editConfig[activeTab];
+      const i = entries.indexOf(entry);
+      if(i > -1) entries.splice(i, 1);
+      renderSettingsBody();
+    };
+
+    actions.appendChild(browseBtn);
+    actions.appendChild(removeBtn);
+
+    row.appendChild(nameInput);
+    row.appendChild(pathInput);
+    row.appendChild(typeSelect);
+    row.appendChild(hotkeyInput);
+    row.appendChild(actions);
+    return row;
+  }
+
+  function addRow(){
+    if(!editConfig[activeTab]) editConfig[activeTab] = [];
+    editConfig[activeTab].push({ name:'', path:'', type:'exe' });
+    renderSettingsBody();
+  }
+
+  function openSettings(){
+    editConfig = JSON.parse(JSON.stringify(liveConfig));
+    activeTab = 'work';
+    buildTabs();
+    renderSettingsBody();
+    document.getElementById('settingsOverlay').classList.add('show');
+  }
+
+  function closeSettings(){
+    document.getElementById('settingsOverlay').classList.remove('show');
+  }
+
+  function saveSettings(){
+    liveConfig = editConfig;
+    if(window.pywebview){
+      pywebview.api.save_config(liveConfig);
+    }
+    applyCustomCSS();
+    updateThemeNotice();
+    updateClock();
+    renderCards();
+    closeSettings();
+  }
+
+  // ---------------- init ----------------
+  function init(){
+    if(window.pywebview){
+      pywebview.api.get_config().then(cfg=>{
+        liveConfig = cfg;
+        applyCustomCSS();
+        updateClock();
+        renderCards();
+        updateThemeNotice();
+      });
+    } else {
+      applyCustomCSS();
+      updateClock();
+      renderCards();
+      updateThemeNotice();
+    }
+  }
+
+  if(window.pywebview){
+    init();
+  } else {
+    window.addEventListener('pywebviewready', init);
+    setTimeout(init, 300);
+  }
+
+  function updateThemeNotice(){
+
+    const notice = document.getElementById("themeNotice");
+
+    const label = document.getElementById("activeThemeName");
+
+    if(!notice) return;
+
+    const current = liveConfig.settings.css_file || "style.css";
+
+    if(current === "style.css"){
+
+        notice.style.display="none";
+
+        return;
+
+    }
+
+    notice.style.display="block";
+
+    label.textContent =
+        current.replace(".css","").replaceAll("_"," ");
+
+  }
+</script>
+</body>
+</html>

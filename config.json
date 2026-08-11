@@ -1,0 +1,69 @@
+{
+  "work": [
+    {
+      "name": "Photoshop",
+      "path": "D:\\photoshop\\Adobe Photoshop CC 2019\\Photoshop.exe",
+      "type": "exe"
+    },
+    {
+      "name": "Spotify",
+      "path": "C:\\Users\\techy\\AppData\\Roaming\\Spotify\\Spotify.exe",
+      "type": "exe"
+    },
+    {
+      "name": "Discord",
+      "path": "C:\\Users\\techy\\AppData\\Local\\Discord\\app-1.0.9251\\Discord.exe",
+      "type": "exe",
+      "args": [
+        "--processStart",
+        "Discord.exe"
+      ]
+    },
+    {
+      "name": "Work Folder",
+      "path": "C:\\Users\\techy\\OneDrive\\Desktop\\WORK",
+      "type": "folder"
+    }
+  ],
+  "study": [
+    {
+      "name": "Opera GX",
+      "path": "C:\\Users\\techy\\AppData\\Local\\Programs\\Opera GX\\opera.exe",
+      "type": "exe",
+      "hotkey": [
+        "alt",
+        "z"
+      ]
+    }
+  ],
+  "entertainment": [
+    {
+      "name": "Opera GX",
+      "path": "C:\\Users\\techy\\AppData\\Local\\Programs\\Opera GX\\opera.exe",
+      "type": "exe",
+      "hotkey": [
+        "alt",
+        "x"
+      ]
+    }
+  ],
+  "gaming": [
+    {
+      "name": "Steam",
+      "path": "C:\\Program Files (x86)\\Steam\\steam.exe",
+      "type": "exe"
+    }
+  ],
+  "free": [],
+  "updates": {
+    "enabled": false,
+    "repo": "",
+    "asset": "app.zip"
+  },
+  "settings": {
+    "location": "Bengaluru, India",
+    "timezone": "local",
+    "theme": "Default",
+    "css_file": "style.css"
+  }
+}

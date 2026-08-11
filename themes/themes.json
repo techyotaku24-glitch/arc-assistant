@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Default",
+        "file": "style.css",
+        "author": "Ashwin",
+        "description": "Original theme",
+        "custom": false
+    },
+    {
+        "name": "Blue Royal",
+        "file": "Blue Royal.css",
+        "author": "Startup Assistant",
+        "description": "Blue royal edition",
+        "custom": false
+    },
+    {
+        "name": "Harry Potter Edition",
+        "file": "HARRY_PORTER_EDITION.css",
+        "author": "Ashwin",
+        "description": "Magical castle theme",
+        "custom": true
+    },
+    {
+        "name": "Ps 5",
+        "file": "PS_5.css",
+        "author": "Unknown",
+        "description": "Imported theme",
+        "custom": true
+    }
+]
